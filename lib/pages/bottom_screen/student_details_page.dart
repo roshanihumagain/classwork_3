@@ -24,8 +24,8 @@ class _StudentsDetailsPageState
   String studentDetails = '';
 
   void displayDetails() {
-    if (firstNameController.text.isEmpty ||
-        lastNameController.text.isEmpty) {
+    if (firstNameController.text.trim().isEmpty ||
+        lastNameController.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Please enter student name'),
@@ -86,32 +86,32 @@ class _StudentsDetailsPageState
               ),
             ),
 
-            RadioListTile<String>(
-              title: const Text('Male'),
-              value: 'Male',
+            RadioGroup<String>(
               groupValue: gender,
               onChanged: (value) {
                 setState(() {
                   gender = value!;
                 });
               },
-            ),
+              child: Column(
+                children: [
+                  RadioListTile<String>(
+                    title: const Text('Male'),
+                    value: 'Male',
+                  ),
 
-            RadioListTile<String>(
-              title: const Text('Female'),
-              value: 'Female',
-              groupValue: gender,
-              onChanged: (value) {
-                setState(() {
-                  gender = value!;
-                });
-              },
+                  RadioListTile<String>(
+                    title: const Text('Female'),
+                    value: 'Female',
+                  ),
+                ],
+              ),
             ),
 
             const SizedBox(height: 10),
 
             DropdownButtonFormField<String>(
-              value: department,
+              initialValue: department,
               decoration: const InputDecoration(
                 labelText: 'Department',
                 border: OutlineInputBorder(),

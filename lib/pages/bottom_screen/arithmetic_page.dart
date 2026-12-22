@@ -103,7 +103,7 @@ class _ArithmeticPageState extends State<ArithmeticPage> {
             const SizedBox(height: 15),
 
             DropdownButtonFormField<String>(
-              value: operation,
+              initialValue: operation,
               decoration: const InputDecoration(
                 labelText: 'Select Operation',
                 border: OutlineInputBorder(),
