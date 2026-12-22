@@ -13,12 +13,21 @@ class _AreaOfCirclePageState extends State<AreaOfCirclePage> {
       TextEditingController();
 
   double area = 0;
+  String errorMessage = '';
 
   void calculateArea() {
-    double radius =
-        double.tryParse(radiusController.text) ?? 0;
+    double? radius = double.tryParse(radiusController.text);
+
+    if (radius == null || radius <= 0) {
+      setState(() {
+        errorMessage = 'Please enter a valid positive radius.';
+        area = 0;
+      });
+      return;
+    }
 
     setState(() {
+      errorMessage = '';
       area = 3.14159 * radius * radius;
     });
   }
@@ -49,7 +58,13 @@ class _AreaOfCirclePageState extends State<AreaOfCirclePage> {
               onPressed: calculateArea,
               child: const Text('Calculate Area'),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 15),
+            if (errorMessage.isNotEmpty)
+              Text(
+                errorMessage,
+                style: const TextStyle(color: Colors.red),
+              ),
+            const SizedBox(height: 10),
             Text(
               'Area: ${area.toStringAsFixed(2)}',
               style: const TextStyle(fontSize: 22),
